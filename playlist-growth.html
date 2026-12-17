@@ -297,9 +297,7 @@ footer img{height:24px}
  .pgl p{display:none}
  .pgl li{padding-top:12px!important;padding-bottom:12px!important}
  .pgd{font-size:14px}
- .hwl button:not(.on) span{display:none}
- .hwl button{padding-top:12px!important;padding-bottom:12px!important}
- .hwv{height:340px!important}
+ .hwv{height:410px!important}
  .sxl{display:none!important}
  .sxph{min-height:0!important}
  .ar{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-left:-20px;margin-right:-20px;padding:0 20px 6px;scrollbar-width:none}
@@ -307,6 +305,19 @@ footer img{height:24px}
  .arc{flex:0 0 78%;scroll-snap-align:center}
  .arn{font-size:34px!important}
 }
+
+/* mobile: How it works steps swipe sideways */
+@media (max-width:900px){
+ .hwl{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px!important;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+ .hwl::-webkit-scrollbar{display:none}
+ .hwl button{flex:0 0 84%;scroll-snap-align:center;border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
+ .hwl button span{display:block!important;max-height:none!important;margin-top:8px}
+ .hwl button b{color:rgba(255,255,255,.8)}
+ .hwdots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+ .hwdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s,width .3s}
+ .hwdots i.on{width:18px;border-radius:3px;background:#c48dff}
+}
+@media (min-width:901px){.hwdots{display:none}}
 </style>
 </head><body>
 
@@ -341,11 +352,11 @@ footer img{height:24px}
 <div class="eyebrow rv">How it works</div>
 <h2 class="h2 rv">Three steps, <span class="gt">done for you</span></h2>
 <div class="hw rv">
-<div class="hwl" role="tablist">
+<div class="hwlw"><div class="hwl" role="tablist">
 <button type="button" class="on" role="tab"><small>01</small><b>We build your playlist with you</b><span>Idea, name and first songs, with your music inside. You pick the artwork from a few ideas we design. Title and description built to rank in Spotify search.</span><i></i></button>
 <button type="button" role="tab"><small>02</small><b>We make the video ads</b><span>Custom ads made for your playlist and its mood: 6 to 12 vertical videos for Instagram and Facebook, with your music.</span><i></i></button>
 <button type="button" role="tab"><small>03</small><b>We run the campaign</b><span>We optimise it every day. You follow the growth in your live report.</span><i></i></button>
-</div>
+</div><div class="hwdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
 <div class="hwv">
 <div class="pn on"><div class="p1">
 <div class="p1h"><div class="cv"><img src="img/pg/a11.jpg" alt=""></div><div><small>Playlist</small><b class="p1t"></b><span class="p1o">by you</span></div><span class="p1p"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
@@ -511,8 +522,12 @@ footer img{height:24px}
   // panel 3 animation
   function anim3(){ hw.querySelectorAll('.p3s .num').forEach(function(el){ el.textContent=(el.hasAttribute('data-plus')?'+':'')+fmt(el.dataset.from); later(300,function(){count(el,1800);}); }); }
   var anims=[anim1,anim2,anim3];
-  function show(i){
+  var hwl=hw.querySelector('.hwl'), dots=[].slice.call(hw.querySelectorAll('.hwdots i')), mq=matchMedia('(max-width:900px)'), prog=false, st=null;
+  function slide(i){ if(!mq.matches) return; var b=btns[i]; prog=true; hwl.scrollTo({left:b.offsetLeft-(hwl.clientWidth-b.offsetWidth)/2,behavior:'smooth'}); clearTimeout(st); st=setTimeout(function(){prog=false;},700); }
+  hwl.addEventListener('scroll',function(){ if(prog||!mq.matches) return; clearTimeout(st); st=setTimeout(function(){ var c=hwl.scrollLeft+hwl.clientWidth/2, best=0, bd=1e9; btns.forEach(function(b,k){ var d=Math.abs(b.offsetLeft+b.offsetWidth/2-c); if(d<bd){bd=d;best=k;} }); if(best!==cur) show(best,true); },140); },{passive:true});
+  function show(i,fromSwipe){
     cur=i; clearSub(); clearTimeout(timer);
+    dots.forEach(function(d,k){d.classList.toggle('on',k===i)}); if(!fromSwipe) slide(i);
     btns.forEach(function(b,k){ b.classList.toggle('on',k===i); b.style.setProperty('--d',D[k]+'ms'); var bar=b.querySelector('i'); bar.style.display='none'; void bar.offsetWidth; bar.style.display=''; });
     pns.forEach(function(p,k){ p.classList.toggle('on',k===i); });
     // restart line draw
