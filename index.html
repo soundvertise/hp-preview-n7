@@ -280,7 +280,7 @@ html,body{margin:0;background:#000}
 .exl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
 .exl li{font-size:7.5px;line-height:1;padding:5px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .3s}.exl li.on{color:#fff;border-color:rgba(177,138,224,.6);background:rgba(139,92,196,.15)}
 .exc{position:absolute;left:0;top:0;width:15px;height:15px;pointer-events:none;transition:transform .55s cubic-bezier(.45,.05,.3,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));z-index:3}
-@media (min-width:1101px){.ex{max-width:none;margin:0 -14px;width:calc(100% + 28px);gap:8px}.exp{width:96px}}
+@media (min-width:901px){.ex{max-width:340px}.exp{width:112px}}
 @media (max-width:900px){.ex{max-width:320px}.exp{width:112px}.exg b{height:22px;font-size:8.5px}.exl li{font-size:8.5px}}
 
 
@@ -289,6 +289,37 @@ html,body{margin:0;background:#000}
 
 .exl li.exk{display:none;color:#fff;border-style:dashed;border-color:rgba(255,255,255,.3)}.ex.cap .exl li.exk{display:block}.ex.cap .exl li:first-child{display:none}
 .exm span.tap{transform:scale(.9)}.exm span{transition:background .25s,border-color .25s,transform .15s}
+
+/* 3-step Virality grid */
+.steps.s3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:56px!important}
+@media (min-width:901px) and (max-width:1200px){.steps.s3{gap:32px!important}}
+@media (max-width:900px){.steps.s3{grid-template-columns:minmax(0,1fr)!important;gap:52px!important}}
+/* step 2 generate (real Virality schedule UI) */
+.gn{position:relative;width:100%;max-width:380px;padding:14px 12px 12px;border-radius:14px;background:#151417;border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.gnh{display:flex;justify-content:center}
+.gnb{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:#8b4fc9;color:#fff;transition:transform .15s,opacity .3s,background .3s}
+.gn.go .gnb{opacity:.35}.gnb.tap,.gns.tap{transform:scale(.9)}
+.gnr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}
+.gnd small{display:block;text-align:center;font-size:6.5px;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.75);margin-bottom:4px;white-space:nowrap}
+.gnt{position:relative;aspect-ratio:150/272;border-radius:5px;border:1px dashed rgba(255,255,255,.22);overflow:hidden}
+.gnt em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-style:normal;font-size:6.5px;line-height:1.5;letter-spacing:.06em;color:rgba(255,255,255,.5)}
+.gnt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.15);transition:opacity .35s,transform .45s cubic-bezier(.3,1.3,.5,1)}
+.gnd.on .gnt{border-style:solid;border-color:transparent}.gnd.on .gnt img{opacity:1;transform:none}
+.gnf{position:relative;display:flex;justify-content:center;align-items:center;height:24px;margin-top:12px}
+.gns{font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:99px;background:#1d6cf2;color:#fff;transition:transform .15s,opacity .3s}
+.gnok{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#7ee2a0;opacity:0;transition:opacity .3s}
+.gn.ok .gns{opacity:0}.gn.ok .gnok{opacity:1}
+.gnc{position:absolute;left:0;top:0;width:15px;height:15px;pointer-events:none;transition:transform .55s cubic-bezier(.45,.05,.3,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));z-index:3}
+@media (max-width:900px){.gn{max-width:340px}.gnd small{font-size:6px}}
+.gn .gnok{display:flex!important;text-transform:none;letter-spacing:0}
+.xbox{position:relative}
+
+@media (max-width:900px){
+ .abl{display:none}
+ .vw{height:330px!important}
+ #galaxy .cols{margin-top:48px!important;gap:36px!important}
+ .steps.s3 .vis{min-height:0;height:auto}
+}
 </style>
 
 <div class="page" style="height: 100vh; overflow-x: hidden; overflow-y: auto; scroll-behavior: smooth; background: #000; color: #fff; font-family: Montserrat, sans-serif">
@@ -327,14 +358,8 @@ html,body{margin:0;background:#000}
 <div class="wrap">
 <div class="eyebrow gt rv" style="font-weight: 500">Virality · TikTok</div>
 <h2 class="h2 rv" style="max-width: 760px">A new TikTok video of your song, every day</h2>
-<p class="lead rv" style="margin: 22px 0 0">Choose a mood and a template, add your lyrics and a caption: Virality prepares a different video for every day and posts it on your TikTok.</p>
-<div class="steps">
-<div class="rv">
-<div class="vis"><div class="mds" aria-label="8 moods with ready video templates"><div class="md" style="animation-delay:0.0s"><img src="video/pub-34.jpg" alt=""><span>Cozy</span></div><div class="md" style="animation-delay:-0.6s"><img src="video/pub-36.jpg" alt=""><span>Dreamy</span></div><div class="md" style="animation-delay:-1.2s"><img src="video/pub-31.jpg" alt=""><span>Dystopy</span></div><div class="md" style="animation-delay:-1.8s"><img src="video/pub-35.jpg" alt=""><span>Earthy</span></div><div class="md" style="animation-delay:-2.4s"><img src="video/pub-30.jpg" alt=""><span>Hype</span></div><div class="md" style="animation-delay:-3.0s"><img src="video/pub-22.jpg" alt=""><span>Moody</span></div><div class="md" style="animation-delay:-3.6s"><img src="video/pub-33.jpg" alt=""><span>Party</span></div><div class="md" style="animation-delay:-4.2s"><img src="video/pub-24.jpg" alt=""><span>Trippy</span></div></div></div>
-<div class="num">01</div>
-<h3 class="st">Pick a mood</h3>
-<p class="sp">8 moods, each with video templates our team designs for that style and genre. New ones every week.</p>
-</div>
+<p class="lead rv" style="margin: 22px 0 0">Add your lyrics, pick a style, press Generate: a week of TikTok videos, posted for you.</p>
+<div class="steps s3">
 <div class="rv">
 <div class="vis"><div class="ex" aria-label="The Virality editor: pick a text style and your lyrics change on the video">
 <div class="exp"><img src="img/ed-1.jpg" alt="" class="on"><img src="img/ed-2.jpg" alt=""><img src="img/ed-3.jpg" alt=""><img src="img/ed-4.jpg" alt=""><img src="img/ed-5.jpg" alt=""><img src="img/ed-6.jpg" alt=""></div>
@@ -343,19 +368,23 @@ html,body{margin:0;background:#000}
 <div class="exg"><b class="s-simple">Simple</b><b class="s-bold">BOLD</b><b class="s-sub">subtitle</b><b class="s-ele">ELEGANT</b><b class="s-gli">GLITCH</b><b class="s-cur">cursive</b><b class="s-gra">GRAFFITI</b><b class="s-sg">SERIF GLOW</b><b class="s-scr">scribble</b></div>
 <ol class="exl"><li>I lost my shore</li><li>And find you beneath the waves</li><li>shine like coral</li><li class="exk">✎ soft light through the curtains is everything</li></ol>
 </div><svg class="exc" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div>
-<div class="num">02</div>
+<div class="num">01</div>
 <h3 class="st">Make it yours</h3>
 <p class="sp">Virality writes your lyrics in sync with the music. Pick a text style you like, and add a different caption to every post.</p>
 </div>
 <div class="rv">
-<div class="vis"><div class="pfan" aria-label="One video a day, Monday to Sunday, morning, afternoon or evening"><div class="pfc" style="--o:-3;--k:0"><img src="img/c9a8414927e311771d4321e9ecc6d9e4.webp" alt=""><span class="pfd">Mon</span></div><div class="pfc" style="--o:-2;--k:1"><img src="img/83313c4399379dc5809929a6cddaa885.webp" alt=""><span class="pfd">Tue</span></div><div class="pfc" style="--o:-1;--k:2"><img src="img/0e51cb27c3e35b50e51c382d88e613c8.webp" alt=""><span class="pfd">Wed</span></div><div class="pfc" style="--o:0;--k:3"><img src="img/b7b3d7585d630e0e6ff3f04c5d54db2d.webp" alt=""><span class="pfd">Thu</span></div><div class="pfc" style="--o:1;--k:4"><img src="img/9d37ca4fa4e565505eaeffc9466f6254.webp" alt=""><span class="pfd">Fri</span></div><div class="pfc" style="--o:2;--k:5"><img src="img/510e139da4843e0730c5a74ea3043e96.webp" alt=""><span class="pfd">Sat</span></div><div class="pfc" style="--o:3;--k:6"><img src="img/df2bf29fe145b7d789d3e51f1dd863d1.webp" alt=""><span class="pfd">Sun</span></div></div></div>
-<div class="num">03</div>
-<h3 class="st">It posts by itself</h3>
-<p class="sp">Plan your week in one go: one video a day goes out on your TikTok, automatically.</p>
+<div class="vis"><div class="gn" aria-label="Press Generate schedule: 7 videos, one for each day, then Submit">
+<div class="gnh"><span class="gnb">Generate schedule</span></div>
+<div class="gnr"><div class="gnd"><small>SAT 19</small><div class="gnt"><em>+<br>ADD</em><img src="img/gen-1.jpg" alt=""></div></div><div class="gnd"><small>SUN 20</small><div class="gnt"><em>+<br>ADD</em><img src="img/gen-2.jpg" alt=""></div></div><div class="gnd"><small>MON 21</small><div class="gnt"><em>+<br>ADD</em><img src="img/gen-3.jpg" alt=""></div></div><div class="gnd"><small>TUE 22</small><div class="gnt"><em>+<br>ADD</em><img src="img/gen-4.jpg" alt=""></div></div><div class="gnd"><small>WED 23</small><div class="gnt"><em>+<br>ADD</em><img src="img/gen-5.jpg" alt=""></div></div><div class="gnd"><small>THU 24</small><div class="gnt"><em>+<br>ADD</em><img src="img/gen-6.jpg" alt=""></div></div><div class="gnd"><small>FRI 25</small><div class="gnt"><em>+<br>ADD</em><img src="img/gen-7.jpg" alt=""></div></div></div>
+<div class="gnf"><span class="gns">Submit</span><span class="gnok">✓ 7 posts scheduled</span></div>
+<svg class="gnc" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg></div></div>
+<div class="num">02</div>
+<h3 class="st">One click, a week of videos</h3>
+<p class="sp">Press Generate: 7 videos, one for each day, ready in seconds. Hit Submit and they go live on your TikTok by themselves.</p>
 </div>
 <div class="rv">
 <div class="vis vtk"><div class="tkv" aria-hidden="true"><div class="tph"><div class="tphh"><img class="tcv" src="video/pub-36.jpg" alt=""><div><b>Contains: Your song</b><span><img src="video/pub-21.jpg" alt="">you</span></div></div><div class="tpm"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><span>30s</span><i></i><span>Original audio</span><em><b class="tpc">1</b> posts</em></div><div class="tpb"><span class="tal"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Add to library</span><span><svg viewBox="0 0 24 24"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z" fill="none" stroke="currentColor" stroke-width="2"/></svg>Save</span><div class="tmn"><i>Add to</i><span><svg class="ics" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M17.5 16.3a.75.75 0 0 1-1 .25c-2.8-1.7-6.3-2.1-10.4-1.2a.75.75 0 1 1-.3-1.46c4.5-1 8.4-.56 11.5 1.36.35.21.46.67.2 1.05zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.2-1.97-8.1-2.54-11.9-1.39a.94.94 0 1 1-.55-1.8c4.3-1.3 9.7-.67 13.4 1.6.44.27.58.85.31 1.28zm.13-3.4C15.3 7.36 8.9 7.15 5.2 8.27a1.13 1.13 0 1 1-.65-2.16c4.25-1.29 11.3-1.04 15.75 1.6a1.13 1.13 0 0 1-1.16 1.94z" fill="#000"/></svg>Spotify</span><span><svg class="ics" viewBox="0 0 24 24"><defs><linearGradient id="amg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb5c74"/><stop offset="1" stop-color="#fa233b"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#amg)"/><path d="M16.5 5.5v9.2a2.3 2.3 0 1 1-1.3-2.07V8.4l-5.4 1.2v6.6a2.3 2.3 0 1 1-1.3-2.07V7.6z" fill="#fff"/></svg>Apple Music</span></div></div><div class="tkg"></div></div><template id="tkthumbs">pub-36|pub-32|pub-35|pub-31|pub-34|pub-30|pub-33|pub-29|pub-27</template></div><div class="tto"><img src="" alt=""><span></span></div></div>
-<div class="num">04</div>
+<div class="num">03</div>
 <h3 class="st">Fans find it on TikTok, save it on Spotify</h3>
 <p class="sp">People make videos with your sound and add your song to Spotify or Apple Music in one tap.</p>
 </div>
@@ -374,7 +403,7 @@ html,body{margin:0;background:#000}
 <div style="text-align: right">
 <div class="eyebrow rv" style="font-weight: 500; color: #8bb8ff">Galaxy · Spotify</div>
 <h2 class="h2 rv" style="max-width: 760px; margin-left: auto">Artists help each other grow, <span class="gt">for free</span></h2>
-<p class="lead rv" style="margin: 22px 0 0 auto">Every genre has its own curators: artists who make playlists of your same music. Every week you send one song to all of them at once. You put a song you like in your playlist, they put yours in theirs: nobody pays, real listeners, no bots.</p>
+<p class="lead rv" style="margin: 22px 0 0 auto">Every genre has its own curators: artists with playlists of your same music. Send one song a week to all of them. You add their song, they add yours: nobody pays, real listeners.</p>
 </div>
 <div class="cols" style="display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 70px; align-items: center; margin-top: 100px">
 <div class="xbox rv" style="width: 520px; height: 330px">
@@ -389,7 +418,7 @@ html,body{margin:0;background:#000}
 </div>
 </div>
 </div>
-<div class="nof rv"><div><h3>No playlist with 1,000 followers yet?</h3><p>Galaxy is for artists and curators with a Spotify playlist of at least 1,000 followers. We build it with you: idea, name, cover and first songs, with your music inside. Then we grow its followers with Meta ads campaigns, so you can join Galaxy.</p></div><a href="playlist-growth.html" class="cta">Talk to us <span>→</span></a></div>
+<div class="nof rv"><div><h3>No playlist with 1,000 followers yet?</h3><p>Galaxy is for playlists with 1,000+ followers. No playlist yet? We build one with you and grow it with Meta ads.</p></div><a href="playlist-growth.html" class="cta">Talk to us <span>→</span></a></div>
 </div>
 </section>
 
@@ -587,4 +616,23 @@ new IntersectionObserver(function(es){ if(es[0].isIntersecting){ if(!timer) time
 })();
 </script>
 
+<script>
+(function(){var g=document.querySelector('.gn'); if(!g) return;
+var gb=g.querySelector('.gnb'), sb=g.querySelector('.gns'), cur=g.querySelector('.gnc'), D=[].slice.call(g.querySelectorAll('.gnd')), T=[], run=false, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function at(ms,f){T.push(setTimeout(f,ms));}
+function to(el){var r=el.getBoundingClientRect(),e=g.getBoundingClientRect(); cur.style.transform='translate('+(r.left-e.left+r.width*.6)+'px,'+(r.top-e.top+r.height*.55)+'px)';}
+function tap(el){el.classList.add('tap'); setTimeout(function(){el.classList.remove('tap')},160);}
+function cycle(){ T.forEach(clearTimeout); T=[]; g.classList.remove('go','ok'); D.forEach(function(d){d.classList.remove('on')}); to(gb);
+  at(700,function(){tap(gb); g.classList.add('go');});
+  D.forEach(function(d,i){ at(950+i*170,function(){d.classList.add('on')}); });
+  var e=950+7*170;
+  at(e+300,function(){to(sb);});
+  at(e+950,function(){tap(sb); g.classList.add('ok');});
+  at(e+3200,function(){ if(run) cycle(); });
+}
+if(still){ D.forEach(function(d){d.classList.add('on')}); g.classList.add('go','ok'); return; }
+to(gb);
+new IntersectionObserver(function(es){ if(es[0].isIntersecting){ if(!run){run=true; cycle();} } else { run=false; T.forEach(clearTimeout); T=[]; } },{threshold:.3}).observe(g);
+})();
+</script>
 </body></html>
