@@ -315,7 +315,6 @@ html,body{margin:0;background:#000}
 .xbox{position:relative}
 
 @media (max-width:900px){
- .abl{display:none}
  .vw{height:330px!important}
  #galaxy .cols{margin-top:48px!important;gap:36px!important}
  .steps.s3 .vis{min-height:0;height:auto}
@@ -331,6 +330,7 @@ html,body{margin:0;background:#000}
  @keyframes vmq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 5px))}}
 }
 @media (max-width:900px) and (prefers-reduced-motion:reduce){.vrow{animation:none}}
+@media (max-width:900px){.abl{display:grid!important;margin-top:24px;gap:12px}.abl b{font-size:15px}.abl span{font-size:14px}}
 </style>
 
 <div class="page" style="height: 100vh; overflow-x: hidden; overflow-y: auto; scroll-behavior: smooth; background: #000; color: #fff; font-family: Montserrat, sans-serif">
