@@ -298,7 +298,7 @@ html,body{margin:0;background:#000}
 .gn{position:relative;width:100%;max-width:380px;padding:14px 12px 12px;border-radius:14px;background:#151417;border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .gnh{display:flex;justify-content:center}
 .gnb{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:#8b4fc9;color:#fff;transition:transform .15s,opacity .3s,background .3s}
-.gn.go .gnb{opacity:.35}.gnb.tap,.gns.tap{transform:scale(.9)}
+.gn.gen .gnb{opacity:.35}.gnb.tap,.gns.tap{transform:scale(.9)}
 .gnr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}
 .gnd small{display:block;text-align:center;font-size:6.5px;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.75);margin-bottom:4px;white-space:nowrap}
 .gnt{position:relative;aspect-ratio:150/272;border-radius:5px;border:1px dashed rgba(255,255,255,.22);overflow:hidden}
@@ -646,15 +646,15 @@ var gb=g.querySelector('.gnb'), sb=g.querySelector('.gns'), cur=g.querySelector(
 function at(ms,f){T.push(setTimeout(f,ms));}
 function to(el){var r=el.getBoundingClientRect(),e=g.getBoundingClientRect(); cur.style.transform='translate('+(r.left-e.left+r.width*.6)+'px,'+(r.top-e.top+r.height*.55)+'px)';}
 function tap(el){el.classList.add('tap'); setTimeout(function(){el.classList.remove('tap')},160);}
-function cycle(){ T.forEach(clearTimeout); T=[]; g.classList.remove('go','ok'); D.forEach(function(d){d.classList.remove('on')}); to(gb);
-  at(700,function(){tap(gb); g.classList.add('go');});
+function cycle(){ T.forEach(clearTimeout); T=[]; g.classList.remove('gen','ok'); D.forEach(function(d){d.classList.remove('on')}); to(gb);
+  at(700,function(){tap(gb); g.classList.add('gen');});
   D.forEach(function(d,i){ at(950+i*170,function(){d.classList.add('on')}); });
   var e=950+7*170;
   at(e+300,function(){to(sb);});
   at(e+950,function(){tap(sb); g.classList.add('ok');});
   at(e+3200,function(){ if(run) cycle(); });
 }
-if(still){ D.forEach(function(d){d.classList.add('on')}); g.classList.add('go','ok'); return; }
+if(still){ D.forEach(function(d){d.classList.add('on')}); g.classList.add('gen','ok'); return; }
 to(gb);
 new IntersectionObserver(function(es){ if(es[0].isIntersecting){ if(!run){run=true; cycle();} } else { run=false; T.forEach(clearTimeout); T=[]; } },{threshold:.3}).observe(g);
 })();
