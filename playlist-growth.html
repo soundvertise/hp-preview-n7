@@ -297,7 +297,7 @@ footer img{height:24px}
  .pgl p{display:none}
  .pgl li{padding-top:12px!important;padding-bottom:12px!important}
  .pgd{font-size:14px}
- .hwv{height:410px!important}
+ .hwv{height:330px!important}
  .sxl{display:none!important}
  .sxph{min-height:0!important}
  .ar{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-left:-20px;margin-right:-20px;padding:0 20px 6px;scrollbar-width:none}
@@ -318,6 +318,17 @@ footer img{height:24px}
  .hwdots i.on{width:18px;border-radius:3px;background:#c48dff}
 }
 @media (min-width:901px){.hwdots{display:none}}
+
+/* mobile: smaller animations, panels slide with the swipe */
+@media (max-width:900px){
+ .pn>*{zoom:.78}
+ .pn{transform:translateX(60px)}
+ .pn.pv{transform:translateX(-60px)}
+ .pn.on{transform:none}
+ .hw{gap:14px!important}
+ .sxph{zoom:.8;min-height:440px!important}
+ .sxw{gap:28px!important}
+}
 </style>
 </head><body>
 
@@ -525,11 +536,16 @@ footer img{height:24px}
   var hwl=hw.querySelector('.hwl'), dots=[].slice.call(hw.querySelectorAll('.hwdots i')), mq=matchMedia('(max-width:900px)'), prog=false, st=null;
   function slide(i){ if(!mq.matches) return; var b=btns[i]; prog=true; hwl.scrollTo({left:b.offsetLeft-(hwl.clientWidth-b.offsetWidth)/2,behavior:'smooth'}); clearTimeout(st); st=setTimeout(function(){prog=false;},700); }
   hwl.addEventListener('scroll',function(){ if(prog||!mq.matches) return; clearTimeout(st); st=setTimeout(function(){ var c=hwl.scrollLeft+hwl.clientWidth/2, best=0, bd=1e9; btns.forEach(function(b,k){ var d=Math.abs(b.offsetLeft+b.offsetWidth/2-c); if(d<bd){bd=d;best=k;} }); if(best!==cur) show(best,true); },140); },{passive:true});
+  (function(){ var hv=hw.querySelector('.hwv'), x0=null, y0=0;
+    hv.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+    hv.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+      if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) show((cur+(dx<0?1:btns.length-1))%btns.length); },{passive:true});
+  })();
   function show(i,fromSwipe){
     cur=i; clearSub(); clearTimeout(timer);
     dots.forEach(function(d,k){d.classList.toggle('on',k===i)}); if(!fromSwipe) slide(i);
     btns.forEach(function(b,k){ b.classList.toggle('on',k===i); b.style.setProperty('--d',D[k]+'ms'); var bar=b.querySelector('i'); bar.style.display='none'; void bar.offsetWidth; bar.style.display=''; });
-    pns.forEach(function(p,k){ p.classList.toggle('on',k===i); });
+    pns.forEach(function(p,k){ p.classList.toggle('on',k===i); p.classList.toggle('pv',k<i); });
     // restart line draw
     var ln=hw.querySelector('.p3 .ln'); ln.style.animation='none'; void ln.offsetWidth; ln.style.animation='';
     anims[i]();

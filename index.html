@@ -320,6 +320,17 @@ html,body{margin:0;background:#000}
  #galaxy .cols{margin-top:48px!important;gap:36px!important}
  .steps.s3 .vis{min-height:0;height:auto}
 }
+
+@media (max-width:900px){
+ .vw.wmq{height:auto!important;padding:0!important;margin-left:-20px;margin-right:-20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+ .wmq .vtrack{display:block!important;width:auto!important;animation:none!important;transform:none!important}
+ .vmq{display:grid;gap:10px;padding:6px 0}
+ .vrow{display:flex;gap:10px;width:max-content;animation:vmq 48s linear infinite}
+ .vrow.rev{animation-direction:reverse;animation-duration:56s}
+ .wmq .vt{width:92px!important;max-width:none!important;filter:none!important;transform:none!important;animation:none!important;border-radius:12px}
+ @keyframes vmq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 5px))}}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.vrow{animation:none}}
 </style>
 
 <div class="page" style="height: 100vh; overflow-x: hidden; overflow-y: auto; scroll-behavior: smooth; background: #000; color: #fff; font-family: Montserrat, sans-serif">
@@ -474,6 +485,19 @@ html,body{margin:0;background:#000}
 <span>Site footer stays as it is today</span>
 </footer>
 </div>
+<script>
+/* mobile: Onde becomes 2 rows sliding sideways */
+(function(){ if(!matchMedia('(max-width:900px)').matches) return;
+  var w=document.querySelector('.vw'), tr=w.querySelector('.vtrack');
+  var ts=[].slice.call(tr.querySelectorAll('.vt')); var half=Math.ceil(ts.length/2);
+  var rows=[ts.slice(0,half), ts.slice(half)];
+  var mq=document.createElement('div'); mq.className='vmq';
+  rows.forEach(function(r,k){ var row=document.createElement('div'); row.className='vrow'+(k?' rev':'');
+    r.forEach(function(t){ row.appendChild(t); }); r.forEach(function(t){ var c=t.cloneNode(true); row.appendChild(c); });
+    mq.appendChild(row); });
+  tr.innerHTML=''; tr.appendChild(mq); w.classList.add('wmq');
+})();
+</script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   var wall=document.querySelector('.vw');
