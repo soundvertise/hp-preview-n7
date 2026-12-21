@@ -329,6 +329,30 @@ footer img{height:24px}
  .sxph{zoom:.8;min-height:440px!important}
  .sxw{gap:28px!important}
 }
+
+/* genre results, like the PDF */
+.gsl{max-width:none}
+.gsl .gup{color:#6fe39a;font-weight:700}
+.gsl b{color:#fff}
+.gsl small{display:block;margin-top:4px;font-size:.9em;color:rgba(255,255,255,.5)}
+.gcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+.gc{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(16,18,26,.85)}
+.gc img{width:118px;height:118px;border-radius:8px;object-fit:cover;display:block}
+.gc b{display:block;font-size:17px;font-weight:600;line-height:1.2}
+.gc em{display:block;margin-top:8px;font-style:normal;font-size:22px;font-weight:600;color:#6fe39a}
+.gc span{display:block;margin-top:2px;font-size:14px;color:rgba(255,255,255,.6);line-height:1.3}
+.gc span strong{display:block;color:#fff;font-weight:700}
+@media (max-width:1200px){.gcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+ .gcs{grid-template-columns:1fr;gap:8px;margin-top:26px}
+ .gc{grid-template-columns:56px minmax(0,1fr);gap:12px;padding:8px 12px 8px 8px}
+ .gc img{width:56px;height:56px;border-radius:6px}
+ .gc>div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+ .gc b{font-size:14.5px;grid-column:1;grid-row:1}
+ .gc em{margin:0;font-size:18px;grid-column:2;grid-row:1 / span 2;text-align:right}
+ .gc span{grid-column:1;grid-row:2;font-size:12.5px;margin-top:2px}
+ .gc span strong{display:inline;margin-right:3px}
+}
 </style>
 </head><body>
 
@@ -423,10 +447,9 @@ footer img{height:24px}
 </div>
 <p class="note rv">Spotify data, 10 December 2026</p>
 
-<h2 class="h2 rv" style="margin-top:110px">Playlists we grew, <span class="gt">genre by genre</span></h2>
-<div class="tabs rv" role="tablist" aria-label="Genres"></div>
-<p class="gsum" aria-live="polite"></p>
-<div class="gl" role="tabpanel"></div>
+<h2 class="h2 rv" style="margin-top:110px">Example playlists we grew this month, <span class="gt">genre by genre</span></h2>
+<p class="lead rv gsl"><b class="gup">+24,813 followers</b> in the last 28 days alone, at <b>€0.38</b> in ads per follower on average.<small>Data as of 21 Dec 2026.</small></p>
+<div class="gcs rv"><div class="gc"><img src="img/pg/g13_0.jpg" alt="" loading="lazy"><div><b>Piano &amp; Classical</b><em>+9,187</em><span><strong>€0.33</strong> per follower</span></div></div><div class="gc"><img src="img/pg/g14_2.jpg" alt="" loading="lazy"><div><b>Indie &amp; Folk</b><em>+2,694</em><span><strong>€0.38</strong> per follower</span></div></div><div class="gc"><img src="img/pg/g15_0.jpg" alt="" loading="lazy"><div><b>Pop &amp; R&amp;B</b><em>+4,871</em><span><strong>€0.28</strong> per follower</span></div></div><div class="gc"><img src="img/pg/g16_1.jpg" alt="" loading="lazy"><div><b>Electronic</b><em>+4,072</em><span><strong>€0.51</strong> per follower</span></div></div><div class="gc"><img src="img/pg/g17_1.jpg" alt="" loading="lazy"><div><b>Rock</b><em>+2,033</em><span><strong>€0.43</strong> per follower</span></div></div><div class="gc"><img src="img/pg/g18_1.jpg" alt="" loading="lazy"><div><b>Lofi &amp; Jazz</b><em>+836</em><span><strong>€0.44</strong> per follower</span></div></div><div class="gc"><img src="img/pg/g19_1.jpg" alt="" loading="lazy"><div><b>Ambient &amp; Instrumental</b><em>+640</em><span><strong>€0.44</strong> per follower</span></div></div><div class="gc"><img src="img/pg/g20_1.jpg" alt="" loading="lazy"><div><b>Hip-Hop</b><em>+480</em><span><strong>€0.63</strong> per follower</span></div></div></div>
 </div>
 </section>
 
@@ -556,36 +579,7 @@ footer img{height:24px}
   place(0);
 })();
 </script>
-<script>
-(function(){
-  var G=[
-   ['Piano & Classical','g13','+28,832','€0.21',[['Piano For Quiet Evenings','Anté Svircic','13,411','28,355','9 months, running','+14,944','+111%','€0.24'],['Longevity Lullabies','Victor Kulish','~140','9,287','7 months, running','+9,149','+6,630%','€0.13'],['Cozy & Inspiring Music for The Soul','Jade Ashtangini','24,551','29,290','9 months, running','+4,739','+19%','€0.26']]],
-   ['Indie & Folk','g14','+11,454','€0.22',[['Country Roadtrip Hits','Jamie Lindsay','1,126','5,313','5 months, ended','+4,187','+372%','€0.25'],['Acoustic Singer Songwriter','Gabriele Catoni','20,220','23,942','9 months, running','+3,722','+18%','€0.21'],['Late Night Love & Nostalgia','Vietra','~76','3,621','5 months, ended','+3,545','from almost zero','€0.20']]],
-   ['Pop & R&B','g15','+19,137','€0.33',[['Summer Vibes 2026','Lexolee','8,802','16,470','9 months, running','+7,668','+87%','€0.58'],['Chill with Bearniez','Bearniez','~76','7,019','7 months, running','+6,943','from almost zero','€0.19'],['Best of R&B – Classic & New School','Herbiarz','1,119','5,645','5 months, ended','+4,526','+404%','€0.12']]],
-   ['Electronic','g16','+12,405','€0.32',[['ADEMs FREQUENZY','Adem Bogoceli','1,668','6,860','9 months, running','+5,192','+311%','€0.38'],['Best Chill & Melodic 2027','DICAPUA','2,267','6,147','9 months, running','+3,880','+171%','€0.34'],['Hard Techno Gym Workout 2026','AUVRA project','1','3,334','4 months, ended','+3,333','from almost zero','€0.22']]],
-   ['Rock','g17','+10,533','€0.30',[['Blues Rock Soul Vibes','Shane Harris','~43','4,158','6 months, ended','+4,115','from almost zero','€0.34'],['Timeless Classic Rock Hits','The Dekkoes','11,666','15,218','9 months, running','+3,552','+30%','€0.27'],['Rock Pop Folk Vibes for Roadtrips','Eugene Mascoli','2,997','5,863','7 months, running','+2,866','+96%','€0.29']]],
-   ['Lofi & Jazz','g18','+8,387','€0.23',[['Saxophone Relax Lounge Mix','Eduard Prost','15,339','19,725','10 months, running','+4,386','+29%','€0.30'],['Chillout Instrumental Jazz','Thomas Rydell','291','3,338','3 months, ended','+3,047','+1,047%','€0.11'],['Chill Lounge Beats','Maximilian Hoeft','24','978','2 months, running','+954','from almost zero','€0.29']]],
-   ['Ambient & Instrumental','g19','+7,359','€0.29',[['Harmonic Oasis','Jurgen Reimann','4,501','7,442','9 months, running','+2,941','+65%','€0.36'],['Calm Office Instrumentals','Thomas Rydell','64','2,681','11 months, running','+2,617','from almost zero','€0.19'],['Calm Ambient','Jonathan L’Espérance','~29','1,830','9 months, running','+1,801','from almost zero','€0.32']]],
-   ['Hip-Hop','g20','+5,321','€0.21',[['Motivational Hip Hop & Energy','L-Fresh The Lion','7','4,205','4 months, running','+4,198','from almost zero','€0.19'],['Street Vibes Raw Hip-Hop Energy','Herbiarz','7,492','8,615','2 months, ended','+1,123','+15%','€0.27']]]
-  ];
-  var tabs=document.querySelector('.tabs'), list=document.querySelector('.gl'), sum=document.querySelector('.gsum');
-  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
-  function show(i){
-    var g=G[i];
-    [].forEach.call(tabs.children,function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');});
-    sum.innerHTML='<b>'+g[2]+' followers</b> across '+g[4].length+' playlists, at '+g[3]+' in ad spend per follower.';
-    var h='<div class="gr gh"><span>Playlist</span><span>Followers</span><span>Gained</span><span style="text-align:right">Per follower</span></div>';
-    g[4].forEach(function(r,k){
-      h+='<div class="gr"><img src="img/pg/'+g[1]+'_'+k+'.jpg" alt=""><div><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></div>'+
-         '<div class="f">'+r[2]+' → <em>'+r[3]+'</em><small>'+r[4]+'</small></div>'+
-         '<div class="g">'+r[5]+'<small>'+r[6]+'</small></div><div class="c">'+r[7]+'</div></div>';
-    });
-    list.innerHTML=h;
-  }
-  G.forEach(function(g,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=g[0];b.onclick=function(){show(i);};tabs.appendChild(b);});
-  show(0);
-})();
-</script>
+
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   var c=document.querySelector('.pgc'); if(!c) return;
