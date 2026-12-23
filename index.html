@@ -390,6 +390,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #c4a3da;outline-offset:4p
  }
 }
 @media (max-width:900px){.engt h4{font-size:25px;margin-bottom:18px}.nof h3{font-size:24px!important}.shp{min-height:334px}}
+/* Calendly */
+.calbox{position:relative;margin-top:34px;min-width:320px;height:700px;border-radius:18px;overflow:hidden}
+.calbox iframe{position:relative;display:block;width:100%;height:100%;border:0}
+.calfb{position:absolute;left:0;right:0;top:45%;color:rgba(255,255,255,.6);font-size:14px}
+@media (max-width:900px){.calbox{margin-left:-10px;margin-right:-10px}}
 </style>
 
 <div class="page" style="min-height: 100vh; overflow-x: clip; background: #000; color: #fff; font-family: Montserrat, sans-serif">
@@ -534,7 +539,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #c4a3da;outline-offset:4p
 <a href="#" style="display: flex; flex-direction: column; align-items: center; text-decoration: none" aria-label="WhatsApp"><span class="soc"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"></path><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.2-1.2 2 1-.5 1.5c-3.5.3-7.8-4-7.5-7.5L10.7 7.8l1 2z"></path></svg></span><span class="socl">WhatsApp</span></a>
 </div>
 <h3 class="rv" style="margin: 64px 0 0; font-size: 24px; font-weight: 300">Let's schedule a free videocall together!</h3>
-<div class="slot rv" style="margin-top: 34px; min-height: 380px">The Calendly booking calendar shows here, as on today's site</div>
+<!-- Calendly inline widget: loaded only when the visitor gets close to it -->
+<div class="calbox" id="calbox" data-url="https://calendly.com/soundvertise/call-schedule?hide_gdpr_banner=1"><a class="calfb" href="https://calendly.com/soundvertise/call-schedule" target="_blank" rel="noopener">Open the booking calendar</a></div>
+<script>
+(function(){ var b=document.getElementById('calbox'), done=false;
+  function load(){ if(done) return; done=true; var s=document.createElement('script'); s.src='https://assets.calendly.com/assets/external/widget.js'; s.async=true;
+    s.onload=function(){ window.Calendly.initInlineWidget({url:b.dataset.url,parentElement:b,resize:true}); var f=b.querySelector('iframe'); if(f) f.addEventListener('load',function(){ var l=b.querySelector('.calfb'); if(l) l.remove(); }); }; document.body.appendChild(s); }
+  new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ o.disconnect(); load(); } },{rootMargin:'1000px 0px'}).observe(b); })();
+</script>
 </div>
 </section>
 
